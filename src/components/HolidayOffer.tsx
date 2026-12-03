@@ -5,6 +5,7 @@ import { countdown, promotionActive } from "@/lib/shop-rules";
 import { Button } from "@/components/ui/button";
 import gift from "@/assets/gift.png";
 import christmasTable from "@/assets/christmas-table.png.asset.json";
+import badge40 from "@/assets/christmas-badge-40.png.asset.json";
 
 const L = {
   fr: { special: "Offre de Noël", title: "Joyeux Noël", packs: "sur les packs 40 & 60", limited: "Cycle de 72 h · reste :", deadline: "Jusqu’au 26 décembre inclus · heure de Paris", units: ["Heures", "Minutes", "Secondes"], close: "Fermer l'offre", cta: "Découvrir maintenant", modalCta: "Voir les packs en promo", enjoy: "Profitez de", enjoy2: "sur les packs 40 & 60 recettes !" },
@@ -98,24 +99,20 @@ export function OfferModal({ lang, now }: { lang: Lang; now: number | null }) {
   if (!open || now === null || !promotionActive(now)) return null;
   const t = L[lang];
   return (
-    <div className="pointer-events-none fixed inset-0 z-50 grid place-items-center overflow-y-auto p-4" role="dialog" aria-label={t.special}>
-      <div className="pointer-events-auto relative w-full max-w-sm">
-        <Button variant="secondary" size="icon" onClick={close} aria-label={t.close} className="absolute -right-1 -top-3 z-10 grid h-10 w-10 place-items-center rounded-full bg-cream text-cocoa shadow-cover transition hover:scale-110"><X className="h-5 w-5" /></Button>
-        <div className="animate-offer-in relative py-3 text-center">
-          <TreePine className="mx-auto h-9 w-9 animate-icon-breathe text-sun" />
-          <p className="mt-2 text-xs font-extrabold uppercase text-cream text-glow">Délices Maison · {t.special}</p>
-          <h2 className="mt-1 font-script text-4xl text-cream text-glow">{t.title}</h2>
-          <div className="relative mx-auto mt-3 w-fit overflow-hidden bg-brush px-14 py-5 shadow-gold">
-            <p className="relative z-10 text-7xl font-black leading-none text-cocoa">-40%</p>
-            <span className="pointer-events-none absolute inset-y-0 left-0 w-1/4 animate-shine bg-cream/40 blur-md" />
-          </div>
-          <p className="mt-3 font-extrabold text-cream text-glow">{t.packs}</p>
+    <div className="fixed inset-0 z-50 grid place-items-center overflow-y-auto p-4" role="dialog" aria-label={t.special}>
+      <div aria-hidden="true" onClick={close} className="absolute inset-0 animate-backdrop-in bg-cocoa-deep/55 backdrop-blur-[2px]" />
+      <div className="relative w-full max-w-[19rem] sm:max-w-sm">
+        <Button variant="secondary" size="icon" onClick={close} aria-label={t.close} className="absolute -right-1 top-6 z-10 grid h-10 w-10 place-items-center rounded-full bg-cream text-cocoa shadow-cover transition hover:scale-110"><X className="h-5 w-5" /></Button>
+        <div className="animate-badge-drop">
+          <a href="#packs" onClick={close} className="block animate-badge-swing">
+            <img src={badge40.url} alt={`${t.special} -40% ${t.packs}`} width={572} height={1005} className="mx-auto max-h-[58vh] w-auto drop-shadow-2xl" />
+          </a>
         </div>
-        <div className="mt-1 flex flex-col items-center gap-3 animate-fade-up [animation-delay:1.2s]">
-          <p className="flex items-center gap-1.5 text-sm font-extrabold uppercase text-cream text-glow"><Timer className="h-4 w-4 text-sun" />{t.limited}</p>
-          <Boxes now={now} lang={lang} />
-          <p className="text-center text-xs font-semibold text-cream text-glow">{t.deadline}</p>
-          <Button asChild className="inline-flex items-center gap-2 rounded-full bg-sun px-7 py-3.5 font-extrabold text-cocoa shadow-gold transition hover:scale-105"><a href="#packs" onClick={close}>{t.modalCta} <ArrowRight className="h-5 w-5" /></a></Button>
+        <div className="mt-2 flex flex-col items-center gap-2.5 animate-fade-up [animation-delay:1.4s]">
+          <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase text-cream text-glow"><Timer className="h-4 w-4 text-sun" />{t.limited}</p>
+          <Boxes now={now} lang={lang} size="sm" />
+          <p className="text-center text-[0.7rem] font-semibold text-cream text-glow">{t.deadline}</p>
+          <Button asChild className="inline-flex animate-cta items-center gap-2 rounded-full bg-sun px-7 py-3.5 font-extrabold text-cocoa shadow-gold transition hover:scale-105"><a href="#packs" onClick={close}>{t.modalCta} <ArrowRight className="h-5 w-5" /></a></Button>
         </div>
       </div>
     </div>

@@ -75,7 +75,7 @@ function useReveal() {
 function Title({ icon: I, children, sub }: { icon: typeof Heart; children: string; sub: string }) {
   return (
     <div className="px-4 text-center">
-      <h2 className="flex items-center justify-center gap-2.5 font-script text-[1.75rem] leading-tight text-cocoa md:text-5xl"><I className="h-7 w-7 shrink-0 text-cocoa md:h-9 md:w-9" strokeWidth={2} />{children}</h2>
+      <h2 className="flex items-center justify-center gap-2.5 font-script text-[1.75rem] leading-tight text-cocoa md:text-5xl"><I className="h-7 w-7 shrink-0 animate-icon-breathe text-tomato md:h-9 md:w-9" strokeWidth={2} /><span className="text-shimmer">{children}</span></h2>
       <p className="mt-1 text-sm font-semibold text-cocoa/80 md:text-base">{sub}</p>
     </div>
   );
@@ -112,9 +112,9 @@ function Reviews({ lang }: { lang: Lang }) {
   return (
     <section id="avis" className="reveal scroll-mt-24 pt-10">
       <Title icon={Heart} sub={x.testiSub}>{x.testiTitle}</Title>
-      <div key={page} className="mx-auto mt-6 grid max-w-4xl grid-cols-3 gap-2 px-3 animate-fade-up sm:gap-5">
+      <div key={page} className="stagger mx-auto mt-6 grid max-w-4xl grid-cols-3 gap-2 px-3 animate-fade-up sm:gap-5">
         {shown.map((r) => (
-          <figure key={r.name} className="flex flex-col items-center rounded-2xl bg-card px-2 py-4 text-center shadow-soft ring-1 ring-border sm:px-5 sm:py-6">
+          <figure key={r.name} className="motion-card animate-fade-up flex flex-col items-center rounded-2xl bg-card px-2 py-4 text-center shadow-soft ring-1 ring-border sm:px-5 sm:py-6">
             <img src={r.avatar} alt={r.name} width={160} height={160} loading="lazy" className="h-14 w-14 rounded-full object-cover ring-2 ring-sun sm:h-20 sm:w-20" />
             <div className="mt-2 flex gap-0.5">{Array.from({ length: r.rating }, (_, k) => <Star key={k} className="h-3 w-3 fill-sun text-sun sm:h-4 sm:w-4" />)}</div>
             <blockquote className="mt-2 flex-1 text-[0.68rem] leading-snug text-cocoa sm:text-sm">“{r.text[lang]}”</blockquote>
@@ -146,9 +146,9 @@ export function Shop({ lang }: { lang: Lang }) {
 
       {/* HERO */}
       <section className="relative -mt-[4.5rem] overflow-hidden rounded-b-[2.5rem] bg-cocoa pb-28 pt-[4.5rem] md:pb-36">
-        <img src={hero} alt="" width={1920} height={1088} className="absolute inset-0 h-full w-full object-cover object-[70%_center]" />
+        <img src={hero} alt="" width={1920} height={1088} className="absolute inset-0 h-full w-full animate-hero-drift object-cover object-[70%_center]" />
         <div className="absolute inset-0 bg-hero-fade" />
-        <header className="relative mx-auto mt-2 flex max-w-6xl items-center justify-between gap-2 rounded-b-3xl bg-cream/95 px-3 py-2 shadow-soft md:mt-4 md:rounded-full md:px-6">
+        <header className="relative mx-auto mt-2 animate-header-in flex max-w-6xl items-center justify-between gap-2 rounded-b-3xl bg-cream/95 px-3 py-2 shadow-soft md:mt-4 md:rounded-full md:px-6">
           <a href="#top" className="flex items-center gap-2">
             <img src={LOGO_URL} alt="Délices Maison" width={512} height={512} className="h-12 w-12 rounded-full md:h-14 md:w-14" />
             <span className="hidden font-script text-xl text-cocoa sm:block">Délices Maison</span>
@@ -160,19 +160,19 @@ export function Shop({ lang }: { lang: Lang }) {
         <div className="relative mx-auto max-w-6xl px-5 pt-16 md:pt-24">
           <div className="max-w-xl animate-fade-up">
             <p className="inline-flex items-center gap-2 rounded-full bg-cocoa/60 px-4 py-2 text-xs font-bold text-cream ring-1 ring-sun backdrop-blur-sm sm:text-sm"><ChefHat className="h-4 w-4 text-sun" />{x.pill}</p>
-            <h1 className="mt-5 font-script text-6xl leading-none text-cream text-glow md:text-8xl">Délices Maison</h1>
+            <h1 className="mt-5 animate-fade-up [animation-delay:.2s] font-script text-6xl leading-none text-cream text-glow md:text-8xl">Délices Maison</h1>
             <p className="mt-3 text-2xl font-extrabold text-cream text-glow md:text-3xl">{x.motto1} <span className="text-sun">{x.motto2}</span></p>
             <p className="mt-4 max-w-sm text-base font-semibold text-cream text-glow md:text-lg">{x.heroSub}</p>
-            <a href="#packs" className="mt-7 inline-flex items-center gap-2 rounded-full bg-sun px-7 py-4 text-base font-extrabold text-cocoa shadow-gold transition hover:scale-105">{x.discover} <ArrowRight className="h-5 w-5" /></a>
+            <a href="#packs" className="mt-7 inline-flex animate-cta items-center gap-2 rounded-full bg-sun px-7 py-4 text-base font-extrabold text-cocoa shadow-gold transition hover:scale-105">{x.discover} <ArrowRight className="h-5 w-5" /></a>
           </div>
         </div>
       </section>
 
       {/* TRUST */}
       <div className="relative z-10 mx-auto -mt-16 max-w-3xl px-4">
-        <div className="grid grid-cols-3 divide-x divide-border rounded-3xl bg-card/95 py-4 shadow-soft ring-1 ring-border">
+        <div className="stagger grid animate-fade-up [animation-delay:.5s] grid-cols-3 divide-x divide-border rounded-3xl bg-card/95 py-4 shadow-soft ring-1 ring-border">
           {x.trust.map((label, i) => { const I = trustIcons[i]; if (!I) return null; return (
-            <div key={label} className="flex flex-col items-center gap-1.5 px-2 text-center text-xs font-bold text-cocoa sm:text-sm"><I className="h-6 w-6 text-accent" />{label}</div>
+            <div key={label} className="flex flex-col items-center gap-1.5 px-2 text-center text-xs font-bold text-cocoa sm:text-sm"><I className="h-6 w-6 animate-icon-breathe text-accent" />{label}</div>
           ); })}
         </div>
       </div>
@@ -180,11 +180,11 @@ export function Shop({ lang }: { lang: Lang }) {
       {/* PACKS */}
       <section id="packs" className="reveal mt-12 scroll-mt-24">
         <Title icon={ChefHat} sub={x.packsSub}>{x.packsTitle}</Title>
-        <div className="mx-auto mt-10 grid max-w-5xl grid-cols-3 items-end gap-2 px-2 sm:gap-6 sm:px-5">
+        <div className="mx-auto mt-10 stagger grid max-w-5xl grid-cols-3 items-end gap-2 px-2 sm:gap-6 sm:px-5">
           {PACKS.map((p) => {
             const price = packPrice(p.basePrice, p.count, now ?? 0); const promo = active && price < p.basePrice; const mid = p.count === 40;
             return (
-              <article key={p.id} className={`relative flex flex-col items-center rounded-2xl bg-card px-2 pb-4 pt-4 text-center shadow-soft ring-1 sm:px-5 ${mid ? "ring-2 ring-sun sm:-translate-y-3" : "ring-border"}`}>
+              <article key={p.id} className={`motion-card relative flex flex-col items-center rounded-2xl bg-card px-2 pb-4 pt-4 text-center shadow-soft ring-1 sm:px-5 ${mid ? "ring-2 ring-sun sm:-translate-y-3" : "ring-border"}`}>
                 {mid && <span className="absolute -top-3 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-sun px-3 py-1 text-[0.6rem] font-extrabold text-cocoa shadow-soft sm:text-xs">{x.popular} <span className="emoji">🔥</span></span>}
                 <a href={p.link[lang]} target="_blank" rel="noopener noreferrer" className="relative block w-full">
                   <img src={p.cover[lang]} alt={p.name[lang]} width={1160} height={1355} loading="lazy" className="w-full rounded-lg shadow-cover transition duration-500 hover:scale-105" />
@@ -233,13 +233,13 @@ export function Shop({ lang }: { lang: Lang }) {
 
       {/* GUARANTEE */}
       <section className="reveal mx-auto mt-10 max-w-3xl px-4">
-        <div className="flex items-center gap-4 rounded-3xl bg-secondary p-5 shadow-soft ring-1 ring-border">
+        <div className="motion-card flex items-center gap-4 rounded-3xl bg-secondary p-5 shadow-soft ring-1 ring-border">
           <div className="flex-1">
             <p className="flex items-center gap-2 font-script text-2xl text-cocoa"><ShieldCheck className="h-7 w-7 fill-cocoa text-cream" />{x.guarTitle}</p>
             <p className="mt-1 text-sm font-extrabold text-cocoa">{x.guarSub}</p>
             <p className="mt-2 text-xs text-cocoa/80 sm:text-sm">{x.guarText}</p>
           </div>
-          <div className="grid h-20 w-20 shrink-0 place-items-center rounded-full bg-sun text-center text-cocoa shadow-gold ring-4 ring-gold">
+          <div className="grid h-20 w-20 shrink-0 animate-badge place-items-center rounded-full bg-sun text-center text-cocoa shadow-gold ring-4 ring-gold">
             <div className="leading-none"><p className="text-2xl font-black">14</p><p className="text-[0.55rem] font-extrabold uppercase">{x.days}</p><p className="text-[0.5rem] font-bold uppercase">{x.guarantee}</p></div>
           </div>
         </div>
@@ -271,15 +271,15 @@ export function Shop({ lang }: { lang: Lang }) {
           <img src={hero} alt="" width={1920} height={1088} loading="lazy" className="h-full w-full object-cover" />
         </div>
         <div className="mt-8"><Title icon={ChefHat} sub="">{x.whyTitle}</Title></div>
-        <div className="mx-auto mt-5 flex max-w-2xl flex-col gap-2.5 px-4">
+        <div className="mx-auto stagger mt-5 flex max-w-2xl flex-col gap-2.5 px-4">
           {x.why.map((w, i) => { const I = whyIcons[i]; if (!I) return null; return (
-            <div key={w} className="flex items-center gap-4 rounded-2xl bg-card px-5 py-3.5 text-sm font-bold text-cocoa shadow-soft ring-1 ring-border"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-cocoa text-cream shadow-soft"><I className="h-4 w-4" /></span>{w}</div>
+            <div key={w} className="motion-card flex items-center gap-4 rounded-2xl bg-card px-5 py-3.5 text-sm font-bold text-cocoa shadow-soft ring-1 ring-border"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-cocoa text-cream shadow-soft"><I className="h-4 w-4" /></span>{w}</div>
           ); })}
         </div>
         <div className="mx-auto mt-10 max-w-2xl px-4">
-          <div className="relative rounded-[2rem] bg-peach px-6 py-8 text-center shadow-cover ring-1 ring-border">
+          <div className="relative animate-soft-pulse rounded-[2rem] bg-peach px-6 py-8 text-center shadow-cover ring-1 ring-border">
             <ChefHat className="absolute -right-2 -top-6 h-12 w-12 rotate-12 text-cocoa" />
-            <Heart className="mx-auto h-9 w-9 text-tomato" />
+            <Heart className="mx-auto h-9 w-9 animate-icon-breathe fill-tomato text-tomato" />
             <h2 className="mt-3 font-script text-3xl leading-tight text-cocoa md:text-4xl">{x.readyTitle}</h2>
             <p className="mt-3 text-sm font-semibold text-cocoa/80">{x.readySub}</p>
             <a href="#packs" className="mt-5 inline-flex items-center gap-2 rounded-full bg-sun px-7 py-3.5 font-extrabold text-cocoa shadow-gold transition hover:scale-105">{x.readyCta} <ArrowRight className="h-5 w-5" /></a>
@@ -289,7 +289,7 @@ export function Shop({ lang }: { lang: Lang }) {
 
       {/* FOOTER */}
       <footer className="relative mt-14 rounded-t-[3rem] bg-cocoa-grad px-5 pb-10 pt-12 text-center text-cream">
-        <img src={LOGO_URL} alt="Délices Maison" width={512} height={512} loading="lazy" className="mx-auto h-28 w-28 rounded-full ring-4 ring-gold" />
+        <img src={LOGO_URL} alt="Délices Maison" width={512} height={512} loading="lazy" className="mx-auto h-28 w-28 animate-floaty rounded-full ring-4 ring-gold" />
         <p className="mt-4 font-script text-3xl">Délices Maison</p>
         <p className="mt-1 text-sm font-semibold">{x.motto1} {x.motto2}</p>
         <div className="mx-auto my-7 h-px max-w-md bg-cream/20" />
